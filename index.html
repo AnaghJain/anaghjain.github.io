@@ -7,7 +7,10 @@
 <meta property="og:description" content="Co-op student at the University of Waterloo. I watch first, then build.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anaghjain.github.io/">
-<meta property="og:image" content="https://anaghjain.github.io/portrait.jpg">
+<meta property="og:image" content="https://anaghjain.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Anagh Jain, co-op student at the University of Waterloo. I watch first, then build.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Press+Start+2P&display=swap">
@@ -115,7 +118,7 @@ textarea{display:block;width:100%;min-height:104px;font:16px/1.5 "Schibsted Grot
 <p class="note">You read this far in the dark. We'd probably get along.</p><footer>Planned and directed by Anagh Jain. Code written with AI.</footer></section>
 </main>
 <style>
-@media print{body:has(#resume[open])>:not(#resume),#cvbar{display:none!important}html.held{overflow:visible}#resume{position:static;width:100%;height:auto;max-height:none;overflow:visible}#sheet{padding:0;font-size:11.5px;line-height:1.35}#sheet h2{font-size:26px}}@page{margin:.5in}
+@media print{body:has(#resume[open])>:not(#resume),#cvbar{display:none!important}html.held{overflow:visible}#resume{position:static;width:100%;height:auto;max-height:none;overflow:visible}#sheet{padding:0;font-size:10.5px;line-height:1.28}#sheet h2{font-size:22px}#sheet h3{margin-top:8px;font-size:13px}#sheet h4{margin-top:4px}#sheet .reach a{min-height:0;padding:0}}@page{size:letter;margin:.45in}
 #resume{width:min(850px,100vw);max-width:none;height:auto;max-height:100vh;max-height:100dvh;margin:auto;padding:0;border:0;background:#fff;color:#18211c;color-scheme:light;overscroll-behavior:contain}#resume::backdrop{background:rgba(4,3,3,.86)}
 #cvbar{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;gap:10px;padding:10px clamp(16px,6vw,56px);background:#fff;border-bottom:1.5px solid #d5ddd7}#cvbar button{color:#18211c;border-color:#66786b;min-height:44px}#cvpdf{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#18211c;color:#fff;font:500 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none}#cvpdf:hover{background:#2f6b45}@media(max-width:480px){#cvbar{gap:6px;padding:10px 12px}#cvbar button,#cvpdf{padding:0 12px;font-size:15px}}
 #cvbar button:hover{background:#18211c;color:#fff}#resume :focus-visible{outline-color:#1f6b43}
@@ -123,6 +126,7 @@ textarea{display:block;width:100%;min-height:104px;font:16px/1.5 "Schibsted Grot
 #sheet h3{font-size:18px;letter-spacing:-.01em;color:#1f6b43;border-bottom:1.5px solid #c9b16a;padding-bottom:4px;margin:20px 0 9px}#sheet h4{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;margin:10px 0 0;font-size:inherit;font-weight:600}#sheet h4 span+span{font-weight:400;color:#4d5a52}#sheet ul{margin:0;padding-left:20px}#sheet li{margin-top:3px}
 @media(max-width:760px){#resume{height:100dvh}#sheet .reach{display:grid}#sheet .reach a{padding:4px 0}#sheet{font-size:16px}}
 </style>
+<style>@media print{#resume{width:100%!important;max-height:none!important;border:0!important;outline:0!important;box-shadow:none!important}#sheet{padding:0!important;font-size:14px!important;line-height:1.36!important}#sheet .reach{display:flex!important}#sheet .reach a{padding:0!important}#sheet h2{font-size:28px!important}#sheet h3{margin:13px 0 5px!important;font-size:16px!important}#sheet h4{margin-top:6px!important}}</style>
 <dialog id="resume" aria-label="Resume of Anagh Jain"><div id="cvbar"><a id="cvpdf" href="Anagh-Jain-Resume.pdf" download>Download PDF</a><button id="cvcopy" aria-live="polite">Copy as text</button><button id="cvclose" autofocus>Close</button></div>
 <div id="sheet"><h2>Anagh Jain</h2>
 <p class="reach"><span>Waterloo, ON</span><span>anagh.jain@uwaterloo.ca</span><a href="https://www.linkedin.com/in/anagh-jain-335213300" data-t="https://www.linkedin.com/in/anagh-jain-335213300">linkedin.com/in/anagh-jain-335213300</a><a href="https://github.com/AnaghJain" data-t="https://github.com/AnaghJain">github.com/AnaghJain</a></p>
@@ -315,6 +319,7 @@ $("grid").innerHTML=Array.from({length:100},(_,i)=>`<i style="--i:${i<whole(STUD
    enough to say anything, because plenty of normal messages are urgent or have a link in them. */
 const rules=[
 [3,/\b(?:send|share|reply with|give|tell|text|forward|confirm|provide|enter)\b[^.!?\n]{0,40}\b(?:password(?!s? manager)|pin\b(?! board)|passcode|otp|social insurance number|sin number|ssn|(?:verification|security|login|one-time|sms|\d-digit) code(?!\s*(?:is|:)?\s*\d))/gi,"It asks for a password or a code."],
+[2,/\b(?:send|give|tell|text|forward|read)\b[^.!?\n]{0,14}\b(?:the|that|your) code\b(?!\s*(?:for|from|in|of|base|review|files?|you wrote)\b)/gi,"It asks for a code someone may have texted you."],
 [2,/\b(?:bank (?:account|details|info\w*)|account number|card (?:number|details)|credit card|verify your (?:account|identity|card)|(?:confirm|update|verify) your (?:details|payment|billing|information))\b/gi,"It asks about your bank, card or account details."],
 [2,/\b(?:bit\.ly|tinyurl\.com|goo\.gl|is\.gd|cutt\.ly|rb\.gy|ow\.ly|shorturl\.at)\b\S*|\b(?:https?:\/\/)?(?:[\w-]+\.)+(?:example|xyz|top|click|info|icu|live|buzz|online|site)\b\S*|\b(?:https?:\/\/)?(?:\w+-)+\w+\.(?:com|net|org|ca)\b\S*|\bhttps?:\/\/\d+\.\d+\S*/gi,"The link hides where it goes, or uses an odd address."],
 [2,/\byour (?:\w+ ){0,3}(?:will be|has been|have been|is|was|gets?) (?:\w+ )?(?:suspended|locked|blocked|closed|deactivated|disabled|terminated|restricted|compromised|hacked|infected)\b|\b(?:legal action|warrant|be arrested|your arrest|unauthori[sz]ed (?:login|transaction|payment|access)|unpaid (?:tax(?:es)?|toll|fine))\b/gi,"It threatens you with something bad."],
