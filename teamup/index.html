@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Team up with Anagh Jain</title>
+<meta name="description" content="Hackathon team one person short, or a project you don't want to build alone? Press a button and write to Anagh Jain, a co-op student at the University of Waterloo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070506">
+<link rel="canonical" href="https://anaghjain.github.io/teamup/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070506'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%233f9a5f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23070506'/%3E%3Ccircle cx='19' cy='13' r='2' fill='%23ffc21a'/%3E%3C/svg%3E">
+<meta property="og:title" content="Player 2 wanted">
+<meta property="og:description" content="Got a hackathon or a project? Team up with Anagh Jain.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anaghjain.github.io/teamup/">
+<meta property="og:image" content="https://anaghjain.github.io/teamup/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Player 2 wanted. Team up with Anagh Jain.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Press+Start+2P&display=swap">
+<style>
+:root{--b:#070506;--k:#f4f2ea;--g:#a5aaa0;--l:#2b3a31;--y:#ffc21a;--ink:#141014;--p:max(18px,6vw);--sans:"Schibsted Grotesk",system-ui,sans-serif;--pixel:"Press Start 2P",monospace}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--b);scroll-padding-top:70px}
+body{margin:0;color-scheme:dark;background:var(--b);color:var(--k);font:18px/1.58 var(--sans);overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#skip{position:fixed;left:12px;top:12px;z-index:20;background:var(--y);color:#111;padding:12px 20px;border-radius:23px;text-decoration:none;transform:translateY(-90px)}#skip:focus{transform:none}
+
+/* Menu, same as the main site */
+#bar{position:sticky;top:0;z-index:5;display:flex;gap:26px;padding:0 var(--p);background:var(--b);border-bottom:1.5px solid var(--l);font-size:16px}
+#bar a{min-height:52px;display:flex;align-items:center;text-decoration:none}#bar a:first-child{margin-right:auto;font-weight:600;white-space:nowrap}
+#bar a:hover,#bar [aria-current]{color:var(--y)}
+
+main{padding:0 var(--p)}section{max-width:1240px;margin:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"pitch cab" "add cab";grid-template-rows:auto 1fr;gap:34px clamp(36px,5vw,76px);padding:clamp(28px,5vh,60px) 0 clamp(56px,8vw,100px)}
+.pitch{grid-area:pitch}
+h1{font-size:clamp(50px,6.7vw,96px)}
+.lead{font-size:clamp(19px,1.6vw,22px);line-height:1.42;color:var(--g);margin-top:20px;max-width:25em}
+
+/* A round key: drawing on top, name underneath. keys.js does the drawing. */
+.key{--key:120px;appearance:none;margin:0;padding:0;border:0;background:none;color:inherit;font:600 16px/1.25 var(--sans);text-align:center;text-decoration:none;display:grid;justify-items:center;align-content:start;gap:7px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.key canvas{display:block;image-rendering:pixelated}
+
+/* The machine: a grid, so phones can stack it in a different order */
+#cab{grid-area:cab;align-self:start;position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.1fr);grid-template-areas:"top top" "scene scene" "box box" "types go";background:var(--y);color:var(--ink);padding:14px 18px 16px;margin:6px;box-shadow:0 -6px #ffe08a,-6px 0 #ffe08a,0 6px #a86c08,6px 0 #a86c08}
+.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:2px 2px 12px;font:400 15px/1.4 var(--pixel)}.top h2{font:inherit;letter-spacing:0}
+.scene{grid-area:scene;overflow:hidden;background:#0b110d;border:5px solid var(--ink);border-bottom:0}.scene canvas{display:block;image-rendering:pixelated}
+.tag{grid-area:scene;align-self:end;justify-self:start;position:relative;z-index:1;transform:translate(-50%,calc(100% - 6px));font:400 12px/1 var(--pixel);padding:9px 10px 7px;background:#2b3e33;color:#c9cfc4;white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+.tag.now{background:var(--y);color:var(--ink)}
+.box{grid-area:box;display:grid;color:var(--k);color-scheme:dark;border:5px solid var(--ink);border-top:0;background:#101a14;padding:34px clamp(14px,2.2vw,24px) 16px;box-shadow:inset 0 4px #54685a}
+.say{grid-area:1/1;visibility:hidden}.say.on{visibility:visible}
+.say p{font-size:clamp(18px,1.55vw,21px);line-height:1.95}.nb{display:inline-block;white-space:nowrap}
+#idle{align-self:center}#idle p{font-size:clamp(20px,1.9vw,25px);line-height:1.4;font-weight:500;text-wrap:balance;padding-bottom:14px}
+.say small{display:block;color:var(--g);font-size:15px;line-height:1.45;margin-top:8px}
+.say input{font:inherit;font-weight:500;line-height:1.3;height:34px;color:var(--y);background:transparent;border:0;border-bottom:3px dashed #8d7a3d;border-radius:0;padding:0 3px;margin:0;max-width:100%;width:9em;vertical-align:baseline}
+.say input::placeholder{color:#b5a777;opacity:1}.say input:focus{outline:0;background:#24331f;border-bottom:3px solid var(--y)}.say input.full{border-bottom:3px solid #4fae70}
+.chip,.say a{font:500 16px/1 var(--sans);min-height:36px;padding:0 11px;border:2px solid #66786b;border-radius:0;background:transparent;color:var(--k);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;vertical-align:middle;white-space:nowrap}.nb .chip{margin-left:6px}
+.chip:hover,.say a:hover{background:#24331f}.chip[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#111}
+.after{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.after>*{min-height:44px}
+.types{grid-area:types;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:16px 8px 0 0}
+#go{grid-area:go;position:relative;padding:16px 0 0 8px;scroll-margin:70px 0 26px}#go::before{content:"";position:absolute;left:0;top:16px;bottom:2px;width:4px;background:#dd9f0d}
+#cab .key span{padding:3px 8px}#cab .key[aria-pressed=true] span{background:var(--ink);color:var(--y)}
+#cab>.key:focus-visible,.types :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Add me */
+.add{grid-area:add}.add h2{font-size:clamp(24px,2.1vw,30px)}
+.adds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:440px;margin:20px 0 0 -6px}.adds .key{--key:90px;font-size:15px}
+#hint{color:var(--g);font-size:16px;line-height:1.4;margin-top:14px;min-height:2.8em}
+
+/* What I bring */
+.brings{border-top:1.5px solid var(--l);padding:clamp(48px,7vw,90px) 0 0}.brings h2{font-size:clamp(34px,4.4vw,58px)}
+.brings dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(40px,7vw,100px);margin-top:38px}
+.brings dt{color:var(--y);font-size:21px;font-weight:600;letter-spacing:-.01em}.brings dd{max-width:31em;margin-top:4px}
+.hire{margin-top:clamp(48px,6vw,80px);font-size:clamp(20px,2vw,25px);line-height:1.4}.hire a{text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:5px}.hire a:hover{color:var(--y)}
+footer{max-width:1240px;margin:auto;color:var(--g);font-size:15px;padding:46px 0 70px}
+
+/* QR code */
+#qr{border:0;padding:22px;background:#f4f2ea;color:var(--ink);width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - 20px);color-scheme:light}#qr::backdrop{background:rgba(4,3,3,.88)}
+#qr svg{display:block;width:100%;height:auto;background:#fff}#qr p{font-weight:500;line-height:1.4;margin:16px 0}
+#qr .after button{font:500 16px var(--sans);min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer}#qr .after button:first-child{background:var(--ink);color:#fff}#qr :focus-visible{outline-color:#1f6b43}
+
+@media(min-width:961px) and (max-height:760px){.hero{padding-top:26px;gap:26px clamp(36px,5vw,76px)}#cab{padding:10px 16px 12px}#cab .key{--key:105px}.types,#go{padding-top:12px}h1{font-size:clamp(50px,6.1vw,84px)}.add h2{font-size:25px}.adds{margin-top:14px}}
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"pitch" "cab" "add";grid-template-rows:none;gap:30px}
+  #cab{width:min(100%,640px)}.add{margin-top:8px}
+}
+@media(max-width:760px){
+  #bar{gap:clamp(6px,3.1vw,16px);font-size:clamp(13px,3.8vw,15px)}#bar a{min-height:44px;white-space:nowrap}#bar .wide{display:none}
+  .brings dl{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+/* Phones: buttons first, then the message under them. Nothing you touch moves. */
+@media(max-width:560px){
+  .hero{padding-top:24px;gap:24px}.lead{margin-top:14px}
+  #cab{width:auto;margin:6px calc(14px - var(--p));padding:10px 10px 14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "scene" "types" "box" "go"}.top{font-size:13px;padding:2px 4px 10px}
+  .scene{border-bottom:30px solid var(--ink)}.tag{font-size:11px;transform:translate(-50%,-2px);padding:9px 10px 6px}.tag:not(.now){background:none}
+  .types{padding:16px 0 2px}#cab .key{--key:100px;font-size:15px}
+  #cab:not(.live) .box,#cab:not(.live)>#go{display:none}
+  .box{border-top:5px solid var(--ink);box-shadow:none;margin-top:14px;padding:14px 14px 16px}#idle{display:none}
+  #go{padding:14px 0 0}#go::before{display:none}.adds{margin-inline:-6px}.adds .key{font-size:14px}
+}
+@media(max-width:374px){.nb{white-space:normal}.nb .chip{margin:0 6px 0 0}}
+/* Words appear one after another when a message starts */
+@media(prefers-reduced-motion:no-preference){.say.type .w{animation:word 1ms calc(var(--i)*26ms) both}@keyframes word{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<a id="skip" href="#deck">Skip to the buttons</a>
+<nav id="bar" aria-label="Main"><a href="../">Anagh Jain</a><a href="../#work">Work</a><a href="../#resume">Resume</a><a class="wide" href="https://github.com/AnaghJain">GitHub</a><a href="./" aria-current="page">Team up</a><a href="../#contact">Contact</a></nav>
+
+<main>
+<section class="hero">
+  <div class="pitch">
+    <h1>Player 2 wanted.</h1>
+    <p class="lead">Hackathon team one person short? Got a project you don't want to build alone? Press a round button.</p>
+  </div>
+
+  <form id="cab" aria-labelledby="mode" novalidate>
+    <div class="top"><h2 id="mode">Co-op mode</h2><span id="count">1 of 2 players</span></div>
+    <div class="scene"><canvas id="scene" aria-hidden="true"></canvas></div>
+    <span class="tag now" id="p1">Anagh</span><span class="tag" id="p2">You?</span>
+    <div class="types" id="deck" role="group" aria-label="What have you got?">
+      <button type="button" class="key" data-on="deck" data-c="green" data-i="trophy" data-t="hack" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>Hackathon</span></button>
+      <button type="button" class="key" data-on="deck" data-c="purple" data-i="wrench" data-t="proj" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>Project</span></button>
+      <button type="button" class="key" data-on="deck" data-c="cream" data-i="talk" data-t="talk" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>Just talk</span></button>
+    </div>
+    <div class="box" id="box">
+        <div class="say on" id="idle"><p id="line"></p></div>
+        <div class="say" id="hack">
+          <p>Hi Anagh, I'm <input class="who" aria-label="Your name" placeholder="your name" maxlength="40" autocomplete="name" enterkeyhint="next">. I want you on my team for <input id="event" aria-label="Which hackathon?" placeholder="which hackathon?" maxlength="80" autocomplete="off" enterkeyhint="done">. <span class="nb">It's <button type="button" class="chip" data-g="where" data-v="It's in person." aria-pressed="false">in person</button><button type="button" class="chip" data-g="where" data-v="It's online." aria-pressed="false">online</button></span></p>
+          <small>Fill in what you like, then press Open email. You can still change it there.</small>
+        </div>
+        <div class="say" id="proj">
+          <p>Hi Anagh, I'm <input class="who" aria-label="Your name" placeholder="your name" maxlength="40" autocomplete="name" enterkeyhint="next">. I want to build <input id="idea" aria-label="What do you want to build?" placeholder="what?" maxlength="80" autocomplete="off" enterkeyhint="done"> with you. <span class="nb">So far it's <button type="button" class="chip" data-g="stage" data-v="So far it's just an idea." aria-pressed="false">just an idea</button><button type="button" class="chip" data-g="stage" data-v="I've already started." aria-pressed="false">started</button></span></p>
+          <small>Fill in what you like, then press Open email. You can still change it there.</small>
+        </div>
+        <div class="say" id="talk">
+          <p>Hi Anagh, I'm <input class="who" aria-label="Your name" placeholder="your name" maxlength="40" autocomplete="name" enterkeyhint="next">. I'd like to talk about <input id="topic" aria-label="What do you want to talk about?" placeholder="markets, AI, anything" maxlength="80" autocomplete="off" enterkeyhint="done">.</p>
+          <small>Fill in what you like, then press Open email. You can still change it there.</small>
+        </div>
+        <div class="say" id="sent">
+          <p style="line-height:1.5">Your email app should be open with the message in it. If nothing happened, use one of these.</p>
+          <div class="after"><a id="gmail" target="_blank" rel="noopener" href="https://mail.google.com/">Open Gmail</a><button type="button" class="chip" id="copy">Copy message</button><button type="button" class="chip" id="back">Change it</button></div>
+        </div>
+      </div>
+    <button type="submit" class="key" id="go" data-on="deck" data-c="red" data-i="mail"><canvas aria-hidden="true"></canvas><span>Open email</span></button>
+    <p class="sr" role="status" id="live"></p>
+  </form>
+
+  <div class="add">
+    <h2>Or just add me</h2>
+    <div class="adds">
+      <a class="key" data-c="cream" data-i="person" href="https://www.linkedin.com/in/anagh-jain-335213300" target="_blank" rel="noopener" data-h="Opens my LinkedIn. Press Connect there."><canvas aria-hidden="true"></canvas><span>LinkedIn</span></a>
+      <a class="key" data-c="green" data-i="code" href="https://github.com/AnaghJain" target="_blank" rel="noopener" data-h="Opens my GitHub. Press Follow there."><canvas aria-hidden="true"></canvas><span>GitHub</span></a>
+      <a class="key" data-c="purple" data-i="card" href="anagh-jain.vcf" data-h="Puts my name, email and links in your contacts."><canvas aria-hidden="true"></canvas><span>Save contact</span></a>
+      <button type="button" class="key" id="showqr" data-c="red" data-i="qr" data-h="Shows a code to scan when we're in the same room."><canvas aria-hidden="true"></canvas><span>QR code</span></button>
+    </div>
+    <p id="hint">No message needed.</p>
+  </div>
+</section>
+
+<section class="brings">
+  <h2>What Player 1 brings</h2>
+  <dl>
+    <div><dt>Track record</dt><dd>Hackathon finalist in 2024 and 2025, both times in a team of two.</dd></div>
+    <div><dt>Ideas</dt><dd>Both projects started as my idea: a voice tutor, then a scam checker.</dd></div>
+    <div><dt>Testing</dt><dd>I did most of it on the voice tutor, and we shared it on the scam checker.</dd></div>
+    <div><dt>Code</dt><dd>Python and SQL, which I taught myself. For bigger builds I use AI, and I say so.</dd></div>
+    <div><dt>Presenting</dt><dd>I've hosted events on stage, so I can take the demo.</dd></div>
+    <div><dt>Languages</dt><dd>English and Hindi.</dd></div>
+  </dl>
+  <p class="hire">Hiring for Summer 2027 instead? <a href="../#resume">Here's my resume.</a></p>
+</section>
+</main>
+<div style="padding:0 var(--p)"><footer>Planned and directed by Anagh Jain. Code written with AI.</footer></div>
+
+<dialog id="qr" aria-labelledby="qrt">
+  <svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for anaghjain.github.io/teamup"><path fill="#141014" d="M4 4h7v1h-7zM12 4h3v1h-3zM16 4h2v1h-2zM19 4h1v1h-1zM23 4h2v1h-2zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM17 5h1v1h-1zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h2v1h-2zM20 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h2v1h-2zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h2v1h-2zM16 9h2v1h-2zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h5v1h-5zM19 11h3v1h-3zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM13 12h5v1h-5zM19 12h3v1h-3zM23 12h2v1h-2zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h2v1h-2zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM15 13h4v1h-4zM21 13h8v1h-8zM32 13h1v1h-1zM5 14h6v1h-6zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h2v1h-2zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h2v1h-2zM20 15h1v1h-1zM23 15h1v1h-1zM26 15h2v1h-2zM32 15h1v1h-1zM4 16h2v1h-2zM9 16h3v1h-3zM13 16h3v1h-3zM18 16h4v1h-4zM23 16h1v1h-1zM29 16h2v1h-2zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h2v1h-2zM16 17h1v1h-1zM18 17h3v1h-3zM23 17h1v1h-1zM26 17h1v1h-1zM30 17h3v1h-3zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM13 18h3v1h-3zM17 18h1v1h-1zM23 18h2v1h-2zM27 18h1v1h-1zM30 18h3v1h-3zM4 19h2v1h-2zM11 19h1v1h-1zM15 19h1v1h-1zM18 19h3v1h-3zM23 19h4v1h-4zM28 19h1v1h-1zM31 19h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM14 20h3v1h-3zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h3v1h-3zM31 20h1v1h-1zM7 21h2v1h-2zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM21 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h3v1h-3zM4 22h1v1h-1zM9 22h2v1h-2zM13 22h1v1h-1zM15 22h7v1h-7zM25 22h1v1h-1zM30 22h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h2v1h-2zM20 23h4v1h-4zM25 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM5 24h3v1h-3zM10 24h2v1h-2zM14 24h1v1h-1zM16 24h6v1h-6zM24 24h7v1h-7zM12 25h1v1h-1zM16 25h1v1h-1zM20 25h3v1h-3zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM17 27h2v1h-2zM20 27h1v1h-1zM22 27h3v1h-3zM28 27h2v1h-2zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h2v1h-2zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h5v1h-5zM30 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM19 29h4v1h-4zM25 29h1v1h-1zM27 29h3v1h-3zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h2v1h-2zM17 31h1v1h-1zM19 31h2v1h-2zM22 31h1v1h-1zM24 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM15 32h1v1h-1zM18 32h1v1h-1zM22 32h4v1h-4zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+  <p id="qrt">Scan this to open anaghjain.github.io/teamup</p>
+  <div class="after"><button type="button" id="qrclose">Close</button><button type="button" id="qrcopy">Copy link</button></div>
+</dialog>
+
+<script src="../keys.js"></script>
+<script>
+const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const MAIL = "anagh.jain@uwaterloo.ca", clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- The two players ----------
+   Everything is drawn in "art pixels" on a small canvas, then scaled up. Each player is 32 wide and 32 tall. */
+const scene = $("scene"), g = scene.getContext("2d");
+let ox = 0, oy = 0, flat = null;
+const B = (x, y, w, h, c) => { g.fillStyle = flat || c; g.fillRect(ox + x, oy + y, w, h) };
+const R = (x, y, x2, y2, c) => B(x, y, x2 - x + 1, y2 - y + 1, c);
+const P = (c, ...q) => q.forEach(([x, y]) => B(x, y, 1, 1, c));
+const K = "#0c0a0c", WHITE = "#f8f6ec", DIM = "#ced4cc";
+
+/* One big eye. nx and ny say where it looks, from -1 to 1. */
+function eye(nx, ny, shut, skin, [iris, dark, spark]) {
+  R(12, 11, 19, 11, K); R(10, 12, 21, 12, K); R(9, 13, 9, 17, K); R(22, 13, 22, 17, K); R(10, 18, 21, 18, K); R(12, 19, 19, 19, K);
+  if (shut) { R(10, 13, 21, 17, skin); R(12, 12, 19, 12, skin); R(12, 18, 19, 18, skin); R(10, 16, 21, 16, K); return }
+  R(10, 13, 21, 17, WHITE); R(12, 12, 19, 12, WHITE); R(12, 18, 19, 18, WHITE); R(10, 17, 10, 17, DIM); R(20, 16, 21, 17, DIM);
+  const L = 12 + Math.round(nx * 2), T = 12 + Math.round(ny);
+  const white = (x, y) => y > 12 && y < 18 ? x > 9 && x < 22 : (y === 12 || y === 18) && x > 11 && x < 20;
+  const D = (x, y, x2, y2, c) => { for (let j = y; j <= y2; j++) for (let i = x; i <= x2; i++) if (white(L + i, T + j)) B(L + i, T + j, 1, 1, c) };
+  D(1, 0, 6, 6, dark); D(0, 1, 7, 5, dark); D(1, 1, 6, 5, iris);
+  [[1, 4], [2, 5], [5, 5], [6, 4], [6, 2]].forEach(([x, y]) => D(x, y, x, y, spark));
+  D(2, 2, 5, 4, K); D(3, 1, 4, 5, K); D(1, 1, 2, 2, WHITE);
+}
+
+/* Player 1: the same pixel me as on my GitHub */
+function anagh(nx, ny, shut) {
+  const H = "#1c1618", H2 = "#3e3030", S = "#c4885c", S2 = "#a46a46", J = "#262b38", J2 = "#3d4457", T = "#c83430", T2 = "#962222";
+  R(6, 27, 25, 31, J); R(5, 28, 26, 31, J); R(4, 29, 27, 31, J); R(8, 26, 23, 26, J);
+  R(13, 24, 18, 26, S2); R(12, 26, 19, 27, WHITE); R(13, 28, 18, 29, WHITE); R(14, 30, 17, 31, WHITE);
+  P(J2, [11, 26], [11, 27], [12, 28], [12, 29], [13, 30], [13, 31], [20, 26], [20, 27], [19, 28], [19, 29], [18, 30], [18, 31]);
+  R(15, 27, 16, 31, T); P(T2, [14, 27], [17, 27], [16, 29], [16, 30]); P(WHITE, [22, 29], [23, 29], [23, 28]);
+  R(8, 9, 23, 22, S); R(9, 23, 22, 23, S); R(11, 24, 20, 24, S); R(22, 10, 23, 22, S2); R(10, 24, 20, 24, S2);
+  R(6, 14, 7, 18, S); R(24, 14, 25, 18, S2); P(S2, [7, 15], [7, 16]);
+  R(9, 3, 22, 8, H); R(7, 5, 24, 10, H); R(7, 11, 8, 13, H); R(23, 11, 24, 13, H);
+  P(H, [11, 2], [12, 2], [15, 2], [16, 2], [17, 2], [20, 2], [6, 7], [6, 8], [25, 6], [25, 7], [8, 4], [23, 4], [9, 11], [10, 11], [13, 11], [14, 11], [18, 11], [22, 11]);
+  P(H2, [11, 4], [12, 4], [13, 5], [17, 4], [18, 4], [19, 5], [9, 7], [10, 6], [15, 7], [21, 7], [22, 8]);
+  eye(nx, ny, shut, S, ["#3f9a5f", "#22623c", "#8cce78"]);
+  R(13, 22, 18, 22, K); P(K, [19, 21], [20, 21]); P("#e27860", [9, 20], [10, 20], [21, 20], [22, 20]);
+}
+
+/* Player 2: a monster made from whatever name you type. The same name always gives the same monster. */
+const bodies = [["#8f66d2", "#6a46a6", "#b18ce8", "#2c5a42"], ["#38a89d", "#267a73", "#66cabd", "#4b3a6e"], ["#e37c40", "#b35927", "#f5a66f", "#2c5a42"], ["#e386ac", "#b75e80", "#f6b0ca", "#2f4b70"], ["#5b8ddf", "#3f69af", "#8ab2f2", "#6e3d2e"], ["#9dc24b", "#739232", "#c1de7c", "#4b3a6e"], ["#dc5a43", "#a93e2d", "#f0846e", "#2f4b70"]];
+const cloths = [["#ece9dd", "#bdbaab"], ["#343b4e", "#4d566f"], ["#ffc21a", "#c48b09"], ["#2f8f56", "#1f6a3e"]];
+const irises = [["#f0b429", "#a06c0c", "#ffe08a"], ["#4c9be2", "#285c9b", "#a3d1f8"], ["#3f9a5f", "#22623c", "#8cce78"], ["#d8503a", "#8f2c1d", "#f59a86"]];
+const heads = [[[11, 5, 20, 25], [9, 6, 22, 24], [8, 8, 23, 23], [7, 11, 24, 21]], [[12, 2, 19, 25], [10, 3, 21, 25], [9, 5, 22, 25], [8, 8, 23, 24]], [[9, 7, 22, 25], [7, 8, 24, 24], [5, 11, 26, 22]]];
+function looks(name) {
+  let h = 2166136261; for (const c of name) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  const pick = n => { h = Math.imul(h ^ h >>> 15, 2246822519) >>> 0; h = (h ^ h >>> 13) >>> 0; return h % n };
+  return { body: bodies[pick(7)], cloth: cloths[pick(4)], iris: irises[pick(4)], head: heads[pick(3)], top: pick(6), mouth: pick(4) };
+}
+function monster({ body: [m, dark, light], cloth: [c, c2], iris, head, top, mouth }, nx, ny, shut) {
+  const y = head[0][1];
+  R(8, 26, 23, 26, c); R(6, 27, 25, 31, c); R(5, 28, 26, 31, c); R(4, 29, 27, 31, c); R(9, 25, 22, 26, c2); R(24, 28, 25, 31, c2);
+  P(K, [13, 28], [13, 29], [18, 28], [18, 29]); P(WHITE, [13, 27], [18, 27]);
+  if (top === 0) { R(9, y - 1, 10, y + 2, "#ece9dd"); P("#ece9dd", [8, y - 2], [8, y - 3], [9, y - 2]); R(21, y - 1, 22, y + 2, "#ece9dd"); P("#ece9dd", [23, y - 2], [23, y - 3], [22, y - 2]) }
+  if (top === 1) { R(12, y - 4, 12, y, dark); R(19, y - 4, 19, y, dark); R(11, y - 6, 13, y - 4, "#ffc21a"); R(18, y - 6, 20, y - 4, "#ffc21a") }
+  if (top === 2) { R(8, y, 11, y + 4, m); R(8, y - 2, 9, y, m); P(m, [8, y - 3], [10, y - 1]); R(20, y, 23, y + 4, dark); R(22, y - 2, 23, y, dark); P(dark, [23, y - 3], [21, y - 1]) }
+  if (top === 3) [10, 13, 16, 19].forEach((x, i) => { R(x, y - 2, x + 1, y, i % 2 ? m : dark); P(i % 2 ? m : dark, [x + i % 2, y - 3]) });
+  head.forEach(r => R(...r, dark)); head.forEach(([a, b, c, d]) => R(a, b, c - 2, d - 1, m));
+  P(light, [head[1][0] + 1, head[1][1] + 1], [head[1][0] + 2, head[1][1] + 1], [head[1][0] + 1, head[1][1] + 2], [head[2][0] + 1, head[2][1] + 2], [head[2][0] + 1, head[2][1] + 3]);
+  if (top === 4) { R(9, y - 2, 22, y - 1, "#2c3140"); P("#2c3140", [8, y - 1], [7, y], [23, y - 1], [24, y], [6, y + 1], [25, y + 1]); R(5, y + 2, 5, 11, "#2c3140"); R(26, y + 2, 26, 11, "#2c3140"); R(4, 12, 7, 18, "#dc4a36"); R(24, 12, 27, 18, "#a93322") }
+  if (top === 5) { R(10, y - 2, 21, y + 1, c); R(8, y, 23, y + 2, c); R(8, y + 2, 23, y + 3, c2); R(14, y - 4, 17, y - 2, c2) }
+  eye(nx, ny, shut, m, iris);
+  if (mouth === 0) { R(12, 22, 19, 22, K); P(K, [11, 21], [20, 21]) }
+  if (mouth === 1) { R(12, 22, 19, 22, K); P(K, [11, 21], [20, 21]); R(13, 23, 14, 23, WHITE) }
+  if (mouth === 2) { R(13, 21, 18, 23, K); R(14, 21, 17, 21, WHITE); R(14, 23, 17, 23, "#e0503c") }
+  if (mouth === 3) { R(13, 22, 18, 22, K); P(K, [12, 21], [11, 21]) }
+}
+
+const ROWS = 42, UP = ROWS - 32;
+let S = 4, COLS = 150, x1 = 10, x2 = 108, type = "", seed = "", lookX = null, lookY = null, shut1 = false, shut2 = false, coins = [], hop = 0, raf = 0, last = 0;
+const p2 = { sink: 7, v: 0, want: 7 };
+
+function fit() {
+  const w = scene.parentElement.clientWidth, dpr = devicePixelRatio || 1, want = w < 430 ? 3 : innerHeight > 860 ? 5 : innerHeight > 636 ? 4 : 3, n = Math.max(1, Math.round(want * dpr - .01));
+  S = n / dpr; COLS = Math.ceil(w / S); scene.width = COLS; scene.height = ROWS; scene.style.width = COLS * S + "px"; scene.style.height = ROWS * S + "px";
+  const pad = Math.max(3, Math.round(COLS * .09)); x1 = pad; x2 = COLS - 32 - pad;
+  $("p1").style.left = 5 + (x1 + 16) * S + "px"; $("p2").style.left = 5 + (x2 + 16) * S + "px"; draw();
+}
+/* Where a player's eye should look, given where the pointer is */
+function gaze(x) {
+  if (lookX === null) return [x === x1 ? .6 : -.6, .7];
+  const r = scene.getBoundingClientRect();
+  return [clamp((lookX - r.left - (x + 16) * S) / 130, -1, 1), clamp((lookY - r.top - (UP + 15) * S) / 90, -1, 1)];
+}
+const disc = (cx, cy, c, c2) => { for (let y = -16; y <= 17; y++) { const w = Math.floor(Math.sqrt(Math.max(0, 17.4 * 17.4 - y * y))); B(Math.round(cx - w), Math.round(cy + y), w * 2, 1, c) } [[-12, 2, 7], [12, -7, -1]].forEach(([x, a, b]) => { B(Math.round(cx + x) - 1, Math.round(cy + a), 3, b - a, c2); B(Math.round(cx + x), Math.round(cy + a) - 2, 1, b - a + 4, c2) }) };
+const ring = (cx, cy) => { for (let y = -18; y <= 18; y++) for (let x = -18; x <= 18; x++) { const d = Math.hypot(x, y), a = (Math.atan2(y, x) / Math.PI + 1) * 10 + .25; if (d > 16.3 && d < 17.5 && a % 1 < .58) B(Math.round(cx + x), Math.round(cy + y), 1, 1, "#ffc21a") } };
+function draw() {
+  ox = oy = 0; flat = null; g.fillStyle = "#0b110d"; g.fillRect(0, 0, COLS, ROWS);
+  let r = 7, level = 24; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  for (let x = 2; x < COLS; x += 7) { const a = level; level = clamp(level + Math.round(rnd() * 13 - 6.6), 9, 36); const t = Math.min(a, level), b = Math.max(a, level) + 1; B(x + 2, t - 3, 1, b - t + 7, "#14211a"); B(x, t, 5, b - t, level < a ? "#17291f" : "#121d17") }
+  disc(x1 + 15.5, UP + 15.5, "#ffc21a", "#e9a912"); const you = looks(seed || type || "You?"); if (type) disc(x2 + 15.5, UP + 15.5, you.body[3], "#0000001c"); else ring(x2 + 15, UP + 15);
+  const bounce = Math.round(Math.abs(Math.sin(hop * Math.PI * 2)) * 6 * (hop > 0 ? 1 : 0));
+  ox = x1; oy = UP - bounce; anagh(...gaze(x1), shut1);
+  ox = x2; oy = UP - bounce + Math.round(p2.sink);
+  if (type) monster(you, ...gaze(x2), shut2);
+  else {
+    flat = "#22362b"; monster(you, 0, 0, false); flat = null;
+    ".####./##..##/....##/...##./..##../..##../....../..##..".split("/").forEach((l, j) => [...l].forEach((v, i) => v === "#" && B(10 + i * 2, 7 + j * 2, 2, 2, "#ffc21a")));
+  }
+  ox = oy = 0; const mx = Math.floor((x1 + x2 + 32) / 2), my = UP + 15; B(mx - 1, my - 4, 3, 9, type ? "#ffc21a" : "#54685a"); B(mx - 4, my - 1, 9, 3, type ? "#ffc21a" : "#54685a");
+  for (const c of coins) { const x = Math.round(c.x), y = Math.round(c.y); B(x, y, 4, 4, "#ffc21a"); B(x + 3, y, 1, 4, "#a86c08"); B(x, y + 3, 4, 1, "#a86c08"); B(x + 1, y, 1, 2, "#ffe9ad") }
+}
+function loop(t) {
+  raf = 0; const d = Math.min(.034, (t - last) / 1000); last = t;
+  p2.v += ((p2.want - p2.sink) * 190 - p2.v * 15) * d; p2.sink += p2.v * d;
+  const calm = Math.abs(p2.want - p2.sink) < .15 && Math.abs(p2.v) < 2; if (calm) { p2.sink = p2.want; p2.v = 0 }
+  if (hop > 0) hop = Math.max(0, hop - d * 1.25);
+  coins.forEach(c => { c.vy += 170 * d; c.x += c.vx * d; c.y += c.vy * d }); coins = coins.filter(c => c.y < ROWS);
+  draw(); if (!calm || hop > 0 || coins.length) raf = requestAnimationFrame(loop);
+}
+const poke = () => { if (still) { p2.sink = p2.want; hop = 0; coins = []; return draw() } if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop) } };
+const look = e => { lookX = e.clientX; lookY = e.clientY; poke() };
+addEventListener("pointermove", look, { passive: true }); addEventListener("pointerdown", look, { passive: true });
+if (!still) (function blink() { setTimeout(() => { const one = Math.random() < .5; if (!document.hidden) { one ? shut1 = true : shut2 = true; draw(); setTimeout(() => { shut1 = shut2 = false; draw() }, 130) } blink() }, 2400 + Math.random() * 3200) })();
+
+/* ---------- The message ---------- */
+const lines = {
+  "": "What have you got? Press a round button.",
+  hack: "Short one teammate? Tell me which hackathon.",
+  proj: "Got an idea? I like the ones that fix a real problem.",
+  talk: "Markets, AI, badminton. You pick.",
+  go: "Press one of the other three first."
+};
+const chosen = {}, val = id => $(id).value.trim().replace(/\s+/g, " "), stop = s => /[.!?]$/.test(s) ? s : s + ".";
+let who = "", shown = "idle";
+const note = { hack: "Message started for a hackathon.", proj: "Message started for a project.", talk: "Message started for a chat." };
+
+function show(id) {
+  shown = id; document.querySelectorAll(".say").forEach(s => { s.classList.toggle("on", s.id === id); s.classList.toggle("type", s.id === id && id in note) });
+  $("p1").classList.toggle("now", !(id in note)); $("p2").classList.toggle("now", id in note);
+}
+/* Blanks that were left empty are left out, so the message always reads properly. */
+function letter() {
+  const hi = who ? `Hi Anagh, I'm ${stop(who)}` : "Hi Anagh,", t = [];
+  let subject = "";
+  if (type === "hack") { const e = val("event"); t.push(e ? `I want you on my team for ${stop(e)}` : "I want you on my team for a hackathon.", chosen.where); subject = e ? "Hackathon teammate: " + e : "Hackathon teammate" }
+  if (type === "proj") { const e = val("idea"); t.push(e ? `I want to build this with you: ${stop(e)}` : "I have a project I want to build with you.", chosen.stage); subject = e ? "Project: " + e : "A project to build together" }
+  if (type === "talk") { const e = val("topic"); t.push(e ? `I'd like to talk about ${stop(e)}` : "I'd like to talk."); subject = e ? "Let's talk about " + e.replace(/[.!?]+$/, "") : "Let's talk" }
+  return { subject, body: hi + "\n\n" + t.filter(Boolean).join(" ") + "\n" };
+}
+const links = () => { const { subject, body } = letter(), s = encodeURIComponent(subject), b = encodeURIComponent(body.replace(/\n/g, "\r\n")); return { mail: `mailto:${MAIL}?subject=${s}&body=${b}`, gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MAIL)}&su=${s}&body=${b}` } };
+
+const typeKeys = [...document.querySelectorAll("[data-t]")];
+let byTouch = false; addEventListener("pointerdown", e => byTouch = e.pointerType === "touch", true);
+function choose(t, focus) {
+  const fresh = !type; type = t; p2.want = 0; if (fresh) { p2.sink = 20; p2.v = -60 } else p2.v = -40;
+  typeKeys.forEach(k => k.setAttribute("aria-pressed", k.dataset.t === t)); $("count").textContent = "2 of 2 players"; $("p2").textContent = who || "You";
+  $("cab").classList.add("live"); show(t); roundKeys.wake(); roundKeys.fit(); sizes(); poke(); $("live").textContent = note[t] + " Fill in the blanks, then press Open email.";
+  /* On a phone the message opens under the buttons, so bring it into view once Player 2 has popped up */
+  if (byTouch) setTimeout(() => $("go").scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" }), fresh ? 650 : 150);
+  if (focus) { const i = [...$(t).querySelectorAll("input")].find(i => !i.value) || $(t).querySelector("input"); i.focus({ preventScroll: true }) }
+}
+typeKeys.forEach(k => k.onclick = () => choose(k.dataset.t, !byTouch));
+
+const fitInput = i => { i.classList.toggle("full", !!i.value.trim()); const s = fitInput.c || (fitInput.c = document.createElement("canvas").getContext("2d")), f = getComputedStyle(i); s.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; i.style.width = Math.ceil(s.measureText(i.value || i.placeholder).width) + 8 + "px" };
+const inputs = [...document.querySelectorAll(".say input")];
+inputs.forEach(i => i.addEventListener("input", () => {
+  if (i.classList.contains("who")) {
+    const v = i.value.trim().replace(/\s+/g, " "); if (v !== who) { who = v; seed = v.toLowerCase(); p2.v = -38; poke() }
+    inputs.forEach(o => { if (o !== i && o.classList.contains("who")) { o.value = i.value; fitInput(o) } }); $("p2").textContent = who || "You";
+  }
+  fitInput(i);
+}));
+document.querySelectorAll(".chip[data-g]").forEach(c => c.onclick = () => {
+  const on = c.getAttribute("aria-pressed") !== "true"; chosen[c.dataset.g] = on ? c.dataset.v : "";
+  document.querySelectorAll(`.chip[data-g=${c.dataset.g}]`).forEach(o => o.setAttribute("aria-pressed", on && o === c));
+});
+/* Enter moves to the next blank, and opens the email from the last one */
+inputs.forEach(i => i.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.isComposing) return; const mine = [...i.closest(".say").querySelectorAll("input")], next = mine[mine.indexOf(i) + 1];
+  if (next) { e.preventDefault(); next.focus() }
+}));
+
+$("cab").onsubmit = e => {
+  e.preventDefault();
+  if (!type) { $("line").textContent = lines.go; $("live").textContent = lines.go; roundKeys.wave(typeKeys); return }
+  const l = links(); $("gmail").href = l.gmail; $("copy").textContent = "Copy message"; show("sent"); hop = 1;
+  if (!still) for (let i = 0; i < 16; i++) coins.push({ x: (x1 + x2 + 32) / 2 - 2, y: UP + 10, vx: Math.random() * 90 - 45, vy: -50 - Math.random() * 55 });
+  poke(); $("live").textContent = "Your email app should be open with the message in it. If not, use Open Gmail or Copy message."; location.href = l.mail;
+};
+$("back").onclick = () => choose(type, !byTouch);
+async function copyText(t, near) {
+  try { await navigator.clipboard.writeText(t); return true } catch { }
+  const a = document.createElement("textarea"), was = document.activeElement; a.value = t; a.readOnly = true; a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; near.append(a); a.select();
+  let ok = false; try { ok = document.execCommand("copy") } catch { } a.remove(); was && was.focus({ preventScroll: true }); return ok;
+}
+$("copy").onclick = async () => { const ok = await copyText(letter().body.trim() + "\n", document.body); $("copy").textContent = ok ? "Copied" : "Couldn't copy"; $("live").textContent = ok ? "Copied. Send it to " + MAIL : "Couldn't copy the message." };
+
+/* ---------- Things that react as the pointer gets close ---------- */
+const hint = $("hint"), plain = hint.textContent;
+document.addEventListener("keynear", e => {
+  const { el, near } = e.detail, t = el && (el.dataset.t || (el.id === "go" ? "go" : ""));
+  if (!type) { $("line").textContent = lines[t || ""]; p2.want = t && t !== "go" ? 7 - Math.round(near * 6) : 7; poke() }
+  hint.textContent = el && el.dataset.h || plain;
+});
+
+/* ---------- QR code ---------- */
+$("showqr").onclick = () => $("qr").showModal(); $("qrclose").onclick = () => $("qr").close();
+$("qr").onclick = e => { if (e.target === $("qr")) $("qr").close() };
+$("qrcopy").onclick = async () => { $("qrcopy").textContent = await copyText("https://anaghjain.github.io/teamup/", $("qr")) ? "Copied" : "Couldn't copy" };
+$("qr").onclose = () => $("qrcopy").textContent = "Copy link";
+
+/* ---------- Start ---------- */
+$("line").textContent = lines[""];
+document.querySelectorAll("#hack>p,#proj>p,#talk>p").forEach(p => { let i = 0; for (const n of [...p.childNodes]) if (n.nodeType === 3) n.replaceWith(...n.data.split(/(\s+)/).filter(Boolean).map(w => { if (!w.trim()) return w; const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = w; return s })); else { n.classList.add("w"); n.style.setProperty("--i", i++) } });
+const sizes = () => { fit(); inputs.forEach(fitInput) };
+sizes(); addEventListener("resize", sizes); document.fonts && document.fonts.ready.then(sizes);
+/* On a phone there is no cursor to hint with, so the keys ripple once when they come into view. */
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(() => roundKeys.wave(typeKeys), 500) } }, { threshold: .6 }).observe($("deck"));
+</script>
+</body></html>
